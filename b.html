@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeFlow — Blood Bank Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="b.css">
+</head>
+<body>
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <span class="drop">🩸</span> LifeFlow
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="scrollToSection('login-section')">Login</a></li>
+      <li><a href="#" onclick="scrollToSection('features')">Features</a></li>
+      <li><a href="#" onclick="scrollToSection('search-section')">Find Blood</a></li>
+      <li><a href="#" onclick="scrollToSection('referral-section')">Referral</a></li>
+      <li><a href="#" onclick="scrollToSection('emergency')">Emergency</a></li>
+    </ul>
+    <button class="nav-cta" onclick="openModal('donor')">Donate Now</button>
+    <div class="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="hero" class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🩸 Blood Bank Management System</div>
+    <h1 class="hero-title">Every Drop<br><span>Saves a Life</span></h1>
+    <p class="hero-desc">Real-time blood availability, emergency alerts, donor management for hospitals & NGOs</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="scrollToSection('search-section')">🔍 Find Blood</button>
+      <button class="btn-secondary" onclick="openModal('donor')">Register Donor</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span>5K+</span> Donors</div>
+      <div class="stat"><span>98%</span> Success</div>
+      <div class="stat"><span>&lt;2h</span> Response</div>
+    </div>
+  </div>
+  <div class="hero-bg">
+    <div class="blood-drop"></div>
+  </div>
+</section>
+
+<!-- LOGIN SECTION -->
+<section id="login-section" class="section">
+  <div class="container">
+    <h2 class="section-title">Choose Your Role</h2>
+    <div class="login-grid">
+      <div class="login-card customer">
+        <div class="login-icon">👤</div>
+        <h3>Patient / Seeker</h3>
+        <input type="text" placeholder="Full Name" class="form-input">
+        <input type="email" placeholder="Email" class="form-input">
+        <input type="password" placeholder="Password" class="form-input">
+        <button class="btn-login" onclick="login('customer')">Login →</button>
+      </div>
+      <div class="login-card producer">
+        <div class="login-icon">🏥</div>
+        <h3>Blood Bank / Hospital</h3>
+        <input type="text" placeholder="Organization Name" class="form-input">
+        <input type="email" placeholder="Official Email" class="form-input">
+        <input type="password" placeholder="Password" class="form-input">
+        <button class="btn-login producer-btn" onclick="login('producer')">Login →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERRAL SECTION -->
+<section id="referral-section" class="section dark">
+  <div class="container">
+    <h2 class="section-title">Referral Program</h2>
+    <p class="section-subtitle">Invite friends, earn rewards, save more lives!</p>
+    <div class="referral-grid">
+      <div class="ref-card generate">
+        <h3>Your Code</h3>
+        <div class="ref-code" id="userRefCode">LF-XXXXXX</div>
+        <div class="ref-actions">
+          <button class="btn-ref" onclick="generateRefCode()">New Code</button>
+          <button class="btn-ref copy-btn" onclick="copyRefCode()">Copy</button>
+        </div>
+        <div class="ref-link">lifeflow.in/ref?code=<span id="refLinkCode">LF-XXXXXX</span></div>
+      </div>
+      <div class="ref-card apply">
+        <h3>Apply Code</h3>
+        <input type="text" id="applyRefInput" placeholder="Enter referral code" class="form-input">
+        <button class="btn-ref apply-btn" onclick="applyRefCode()">Apply</button>
+        <div id="refStatus" class="ref-status"></div>
+      </div>
+      <div class="ref-stats">
+        <div>Referrals: <span id="refCount">0</span></div>
+        <div>Points: <span id="refPoints">0</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section id="features" class="section">
+  <div class="container">
+    <h2 class="section-title">Key Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Smart Search</h3>
+        <p>Find blood by group, location & availability instantly</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚨</div>
+        <h3>Emergency Alerts</h3>
+        <p>Instant notifications to nearby compatible donors</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Inventory Tracking</h3>
+        <p>Real-time stock management for all blood banks</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Secure System</h3>
+        <p>Role-based access with encrypted donor data</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH SECTION -->
+<section id="search-section" class="section dark">
+  <div class="container">
+    <h2 class="section-title">Find Blood Now</h2>
+    <div class="search-container">
+      <div class="blood-group-selector">
+        <div class="bg-btn active" data-bg="A+">A+</div>
+        <div class="bg-btn" data-bg="A-">A-</div>
+        <div class="bg-btn" data-bg="B+">B+</div>
+        <div class="bg-btn" data-bg="B-">B-</div>
+        <div class="bg-btn" data-bg="AB+">AB+</div>
+        <div class="bg-btn" data-bg="AB-">AB-</div>
+        <div class="bg-btn" data-bg="O+">O+</div>
+        <div class="bg-btn" data-bg="O-">O-</div>
+      </div>
+      <input type="text" id="searchLocation" placeholder="Enter city/location" class="form-input">
+      <select id="urgencySelect" class="form-input">
+        <option>Urgency Level</option>
+        <option>Critical</option>
+        <option>Urgent</option>
+        <option>Routine</option>
+      </select>
+      <button class="btn-search" onclick="performSearch()">Search Blood</button>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY SECTION -->
+<section id="emergency" class="emergency-section">
+  <div class="container">
+    <div class="emergency-content">
+      <div class="emergency-icon">🚨</div>
+      <h2>Emergency Request</h2>
+      <p>Send instant alert to all compatible donors in your area</p>
+      <button class="btn-emergency" onclick="openModal('emergency')">Send Alert Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="foot-brand">🩸 LifeFlow</div>
+      <p>BLOOD BANK | BY | Anshika Singh</p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div id="modal-overlay" class="modal-overlay"></div>
+<div id="modal-content" class="modal-content"></div>
+
+<script src="b.js"></script>
+</body>
+</html>
